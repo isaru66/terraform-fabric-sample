@@ -45,7 +45,7 @@ Terraform root configuration for provisioning **Microsoft Fabric Capacity** and 
 
 - `resource_group_name` must refer to an **existing** Azure resource group; this configuration does not create one.
 - When `enable_fabric_workspace = true` and `enable_fabric_capacity = false`, the workspace is created **without** capacity assignment (`capacity_id = null`).
-- When a workspace is created, `fabric_workspace_network_communication_policy` is **always** applied with public inbound access denied. There is currently no input to disable or customise this.
+- When a workspace is created and `enable_fabric_workspace_network_policy = true` (the default), `fabric_workspace_network_communication_policy` is applied with public inbound access denied. Set `enable_fabric_workspace_network_policy = false` to skip this.
 
   > ⚠️ **Tenant prerequisite:** The Fabric Admin Portal tenant setting **"Configure workspace-level inbound network rules"** must be enabled before `terraform apply`, otherwise the apply will fail with `InboundRestrictionNotEligible`.
   >

@@ -18,6 +18,7 @@ capacity_admin_members = ["admin@example.com"]
 # Fabric Workspace
 # ---------------------------------------------------------------------------
 
-enable_fabric_workspace       = true
-fabric_workspace_display_name = "Sample Workspace"
-fabric_workspace_description  = "Sample workspace created via Terraform"
+enable_fabric_workspace                = true
+fabric_workspace_display_name          = "Sample Workspace"
+fabric_workspace_description           = "Sample workspace created via Terraform"
+enable_fabric_workspace_network_policy = true   # set to false to skip inbound network policy

@@ -83,7 +83,7 @@ This injects updated content between the `<!-- BEGIN_TF_DOCS -->` and `<!-- END_
 
 ## Key Behaviors to Be Aware Of
 
-- `fabric_workspace_network_communication_policy` is **always created** when `enable_fabric_workspace = true`. There is no toggle for it.
+- `fabric_workspace_network_communication_policy` is **always created** when `enable_fabric_workspace = true` **and** `enable_fabric_workspace_network_policy = true` (default). Set `enable_fabric_workspace_network_policy = false` to skip it.
 - The tenant-level setting **"Configure workspace-level inbound network rules"** must be enabled in the Fabric Admin Portal before `terraform apply` or the apply will fail with `InboundRestrictionNotEligible`.
 - `resource_group_name` must be an **existing** resource group — this config does not create one.
 - The `moved` block in `main_capacity.tf` is a one-time state migration from the original `res-0` resource name. It can be removed after all state has been migrated.

@@ -46,7 +46,7 @@ Terraform root configuration for provisioning **Microsoft Fabric Capacity** and 
 
 - `resource_group_name` must refer to an **existing** Azure resource group; this configuration does not create one.
 - When `enable_fabric_workspace = true` and `enable_fabric_capacity = false`, the workspace is created **without** capacity assignment (`capacity_id = null`).
-- When a workspace is created, `fabric_workspace_network_communication_policy` is **always** applied with public inbound access denied. There is currently no input to disable or customise this.
+- When a workspace is created and `enable_fabric_workspace_network_policy = true` (the default), `fabric_workspace_network_communication_policy` is applied with public inbound access denied. Set `enable_fabric_workspace_network_policy = false` to skip this.
 
   > ⚠️ **Tenant prerequisite:** The Fabric Admin Portal tenant setting **"Configure workspace-level inbound network rules"** must be enabled before `terraform apply`, otherwise the apply will fail with `InboundRestrictionNotEligible`.
   >
@@ -131,6 +131,7 @@ The workspace inbound networking will be set to **"Allow connections from select
 | <a name="input_capacity_sku"></a> [capacity\_sku](#input\_capacity\_sku) | SKU name for the Fabric capacity (e.g. F2, F4, F8, F16, ...). | `string` | `"F4"` | no |
 | <a name="input_enable_fabric_capacity"></a> [enable\_fabric\_capacity](#input\_enable\_fabric\_capacity) | Set to true to create the Azure Fabric Capacity resource. | `bool` | `true` | no |
 | <a name="input_enable_fabric_workspace"></a> [enable\_fabric\_workspace](#input\_enable\_fabric\_workspace) | Set to true to create a Microsoft Fabric workspace. | `bool` | `false` | no |
+| <a name="input_enable_fabric_workspace_network_policy"></a> [enable\_fabric\_workspace\_network\_policy](#input\_enable\_fabric\_workspace\_network\_policy) | Set to true to apply fabric\_workspace\_network\_communication\_policy (deny public inbound access, allow workspace-level private links only). Requires enable\_fabric\_workspace = true. | `bool` | `true` | no |
 | <a name="input_fabric_workspace_description"></a> [fabric\_workspace\_description](#input\_fabric\_workspace\_description) | Optional description for the Fabric workspace. | `string` | `null` | no |
 | <a name="input_fabric_workspace_display_name"></a> [fabric\_workspace\_display\_name](#input\_fabric\_workspace\_display\_name) | Display name of the Fabric workspace. Required when enable\_fabric\_workspace is true. | `string` | `null` | no |
 | <a name="input_location"></a> [location](#input\_location) | Azure region where the Fabric capacity will be deployed. | `string` | `"southeastasia"` | no |

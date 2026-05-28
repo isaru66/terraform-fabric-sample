@@ -28,7 +28,7 @@ resource "fabric_workspace" "this" {
 }
 
 resource "fabric_workspace_network_communication_policy" "this" {
-  count = var.enable_fabric_workspace ? 1 : 0
+  count = var.enable_fabric_workspace && var.enable_fabric_workspace_network_policy ? 1 : 0
 
   workspace_id = fabric_workspace.this[0].id
 

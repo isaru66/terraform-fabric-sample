@@ -100,6 +100,13 @@ variable "fabric_workspace_display_name" {
   }
 }
 
+variable "enable_fabric_workspace_network_policy" {
+  description = "Set to true to apply fabric_workspace_network_communication_policy (deny public inbound access, allow workspace-level private links only). Requires enable_fabric_workspace = true."
+  type        = bool
+  default     = true
+  nullable    = false
+}
+
 variable "fabric_workspace_description" {
   description = "Optional description for the Fabric workspace."
   type        = string
