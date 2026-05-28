@@ -1,0 +1,23 @@
+location            = "southeastasia"
+resource_group_name = "rg-fabric-default"
+
+# ---------------------------------------------------------------------------
+# Fabric Capacity
+# ---------------------------------------------------------------------------
+
+enable_fabric_capacity = true
+capacity_name          = "fabsample"
+capacity_sku           = "F64"
+capacity_admin_members = ["admin@example.com"]
+
+# Set this if the Fabric portal display name differs from capacity_name, especially
+# when creating a workspace and assigning it to the capacity.
+# capacity_display_name = ""
+
+# ---------------------------------------------------------------------------
+# Fabric Workspace
+# ---------------------------------------------------------------------------
+
+enable_fabric_workspace       = true
+fabric_workspace_display_name = "Sample Workspace"
+fabric_workspace_description  = "Sample workspace created via Terraform"
